@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Votive Motive — Luxury Scents & Hospitality</title>
+  <meta name="description" content="Votive Motive — hotel-quality toiletries, room scents and bespoke gifting. Premium, sustainable and brand-customizable."/>
+  <style>
+    /* ================= RESET & BASE ================= */
+    :root{
+      --accent: #5a3df0;
+      --accent2:#ff6b6b;
+      --muted:#6b6b6b;
+      --glass: rgba(255,255,255,0.72);
+      --card-shadow: 0 24px 60px rgba(20,20,40,0.06);
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;line-height:1.45;-webkit-font-smoothing:antialiased}
+    body{background:linear-gradient(180deg,#ffffff 0%, #fbfbff 100%);color:#111;overflow-x:hidden}
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+
+    /* =============== PRELOADER =============== */
+    #preloader{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s,visibility .5s}
+    #preloader.hidden{opacity:0;visibility:hidden}
+    .loader{width:90px;height:90px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;letter-spacing:1px;box-shadow:0 20px 60px rgba(90,61,240,0.14);animation:pop 1.6s infinite}
+    @keyframes pop{0%{transform:scale(.96)}50%{transform:scale(1.04)}100%{transform:scale(.96)}}
+
+    /* =============== HEADER =============== */
+    header.site-header{position:sticky;top:0;z-index:200;background:var(--glass);backdrop-filter:blur(8px);border-bottom:1px solid rgba(17,17,17,0.04)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0;max-width:var(--max-width);margin:0 auto;padding-left:20px;padding-right:20px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .brand-mark{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#f94d6a);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .brand-name{font-weight:700}
+    nav.main-nav{display:flex;gap:14px;align-items:center}
+    nav.main-nav a{color:#111;text-decoration:none;padding:8px 10px;border-radius:8px;transition:.18s}
+    nav.main-nav a:hover{color:var(--accent)}
+    .cta{background:var(--accent);color:#fff;padding:8px 12px;border-radius:8px}
+    .menu-toggle{display:none;background:transparent;border:0;font-size:20px}
+
+    /* =============== PROGRESS =============== */
+    #progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;z-index:500}
+
+    /* =============== HERO BANNER A (FULL-WIDTH SLIDER) =============== */
+    .hero-wrap{position:relative;margin-top:10px}
+    .hero-slider{position:relative;height:78vh;max-height:820px;overflow:hidden;display:flex;align-items:center}
+    .slide{position:absolute;inset:0;background-position:center;background-size:cover;display:flex;align-items:center}
+    .slide::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.08) 50%, rgba(255,255,255,0.02) 100%)}
+    .slide-content{position:relative;z-index:3;max-width:760px;color:#fff;padding:40px;margin-left:6vw}
+    .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.6px}
+    .hero-title{font-size:44px;line-height:1.02;margin:12px 0;font-weight:800}
+    .hero-desc{color:#f3f3f3;max-width:620px;font-size:17px}
+    .hero-actions{margin-top:20px;display:flex;gap:12px;align-items:center}
+    .btn{display:inline-block;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-outline{border:2px solid #fff;color:#fff;background:transparent}
+    .slider-nav{position:absolute;right:24px;bottom:24px;display:flex;gap:8px;z-index:8}
+    .slider-dot{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,0.5);cursor:pointer;transition:all .18s}
+    .slider-dot.active{transform:scale(1.25);background:#fff}
+
+    /* slide fade animation helpers */
+    .slide{opacity:0;transform:scale(1.02);transition:opacity .9s ease, transform .9s ease}
+    .slide.active{opacity:1;transform:scale(1)}
+
+    /* =============== BANNER C (DUAL SIDE-BY-SIDE BANNERS) =============== */
+    .dual-banners{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0}
+    .dual-card{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:var(--card-shadow);min-height:260px;display:flex;align-items:flex-end}
+    .dual-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .dual-card .overlay{position:relative;z-index:2;padding:26px;background:linear-gradient(180deg,rgba(0,0,0,0) 30%, rgba(0,0,0,0.28) 60%, rgba(0,0,0,0.56) 100%);color:#fff;width:100%}
+    .dual-card:hover img{transform:scale(1.06)}
+    .dual-card h3{font-size:20px;margin-bottom:8px}
+    .dual-card p{color:#f2f2f2}
+
+    /* =============== SECTIONS COMMON =============== */
+    .section{padding:64px 0}
+    .section-title{font-size:26px;font-weight:800;margin-bottom:12px}
+    .section-sub{color:var(--muted);margin-bottom:20px}
+
+    /* =============== HOUSE OF BRANDS CAROUSEL =============== */
+    .brands-wrap{display:flex;align-items:center;gap:12px}
+    .carousel-viewport{overflow:hidden;border-radius:12px}
+    .brands-track{display:flex;gap:16px;align-items:center;transition:transform .12s linear}
+    .brand-slide{width:200px;flex:0 0 200px;background:#fff;padding:12px;border-radius:10px;box-shadow:var(--card-shadow);text-align:center}
+    .brand-slide img{width:100%;height:120px;border-radius:8px;object-fit:cover}
+    .brand-slide h4{margin-top:10px;font-size:15px}
+
+    /* =============== PRODUCTS GRID =============== */
+    .controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+    .filter-buttons{display:flex;gap:10px}
+    .filter-buttons button{padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:transparent;cursor:pointer}
+    .filter-buttons button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .product-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--card-shadow);transition:transform .28s}
+    .product-card:hover{transform:translateY(-12px)}
+    .product-card img{width:100%;height:200px;object-fit:cover}
+    .product-info{padding:14px}
+    .price{font-weight:800;color:var(--accent)}
+
+    /* =============== TESTIMONIALS =============== */
+    .test-track{display:flex;gap:12px;transition:transform .28s}
+    .test-slide{min-width:300px;background:#fff;padding:18px;border-radius:12px;box-shadow:var(--card-shadow)}
+    .author{display:flex;gap:12px;align-items:center;margin-top:10px}
+    .author img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+
+    /* =============== PARALLAX SECTION =============== */
+    .parallax{position:relative;border-radius:12px;margin:18px 0;padding:48px;overflow:hidden}
+    .parallax::before{content:'';position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1536305030019-13d5d0b8b2b3?auto=format&fit=crop&w=1400&q=80');background-size:cover;background-position:center;opacity:.12;transform:translateZ(0)}
+    .parallax .inner{position:relative;z-index:2}
+
+    /* =============== B2B TIERS & FORM =============== */
+    .tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .tier{background:#fff;padding:18px;border-radius:12px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:10px}
+    .b2b-form{background:#fff;padding:16px;border-radius:12px;box-shadow:var(--card-shadow);margin-top:18px}
+    .b2b-form input,.b2b-form select,.b2b-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #eee;margin-top:8px}
+
+    /* =============== CONTACT MAP =============== */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+    .map{background:#eaeaea;height:300px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#666}
+
+    /* =============== FOOTER =============== */
+    footer.site-footer{background:#fff;padding:28px 0;border-top:1px solid rgba(17,17,17,0.04);margin-top:30px}
+    .footer-grid{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+    /* =============== FLOATING ACTIONS =============== */
+    .fab{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;padding:14px 16px;border-radius:999px;box-shadow:0 18px 40px rgba(90,61,240,0.18);z-index:300;cursor:pointer}
+    .fab.enquiry{right:18px;bottom:78px;background:#fff;color:#111;border:2px solid rgba(0,0,0,0.06)}
+    .back-top{position:fixed;right:18px;bottom:138px;background:#111;color:#fff;padding:10px;border-radius:8px;display:none;z-index:300}
+
+    /* =============== MODAL =============== */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:999;opacity:0;pointer-events:none;transition:opacity .18s}
+    .modal.show{opacity:1;pointer-events:auto}
+    .modal-panel{background:#fff;border-radius:12px;max-width:920px;width:100%;overflow:hidden;box-shadow:0 30px 80px rgba(17,17,17,0.3)}
+    .modal-body{padding:18px}
+    .modal-close{position:absolute;right:14px;top:14px;border:0;background:transparent;font-size:20px;cursor:pointer}
+
+    /* =============== REVEALS & RESPONSIVE =============== */
+    [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+    [data-reveal].revealed{opacity:1;transform:none}
+    @media (max-width:980px){
+      .hero-title{font-size:30px}
+      .hero-slider{height:60vh}
+      .dual-banners{grid-template-columns:1fr;gap:12px}
+      nav.main-nav a{display:none}
+      .menu-toggle{display:inline-block}
+      .brand-mark{width:40px;height:40px}
+      .product-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      .ig-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .product-grid{grid-template-columns:1fr}
+      .hero-title{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+  <div id="progress"></div>
+  <div id="preloader"><div class="loader">VM</div></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" onclick="navTo('home')">
+        <div class="brand-mark">VM</div>
+        <div>
+          <div class="brand-name">Votive Motive</div>
+          <div style="font-size:12px;color:var(--muted)">Luxury Scents & Amenities</div>
+        </div>
+      </a>
+
+      <nav class="main-nav" role="navigation">
+        <a href="#" onclick="navTo('home')">Home</a>
+        <a href="#" onclick="navTo('products')">Products</a>
+        <a href="#" onclick="navTo('about')">About</a>
+        <a href="#" onclick="navTo('b2b')">B2B</a>
+        <a href="#" onclick="navTo('contact')" class="cta">Contact</a>
+        <button class="menu-toggle" onclick="toggleMobile()">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu" style="display:none;padding:10px 20px;background:rgba(255,255,255,0.95);position:relative;z-index:150">
+    <a href="#" onclick="navTo('home')">Home</a> |
+    <a href="#" onclick="navTo('products')">Products</a> |
+    <a href="#" onclick="navTo('about')">About</a> |
+    <a href="#" onclick="navTo('b2b')">B2B</a> |
+    <a href="#" onclick="navTo('contact')">Contact</a>
+  </div>
+
+  <main>
+    <!-- HERO - Banner A: Full-width slider with fade -->
+    <section class="hero-wrap" id="home" style="padding-top:1px;">
+      <div class="hero-slider" id="heroSlider">
+        <div class="slide active" style="background-image:url('Artboard\ 1\ copy\ 2\ \(1\).png')">
+          <div class="slide-content">
+            <div class="eyebrow">Handcrafted · Sustainable · Gift-ready</div>
+            <h2 class="hero-title">Scent that remembers — <span style="background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;color:transparent">design that lasts</span></h2>
+            <p class="hero-desc">We craft luxury room scents and hotel amenities — ISO-grade formulations, premium packaging and bespoke branding for hospitality & retail.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#" onclick="navTo('products')">Shop Collections</a>
+              <a class="btn btn-outline" href="#" onclick="navTo('b2b')">Partner With Us</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1506084868230-bb9d95c24759?auto=format&fit=crop&w=1600&q=80')">
+          <div class="slide-content">
+            <div class="eyebrow">Limited Edition</div>
+            <h2 class="hero-title">Monsoon Collection — <span style="background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;color:transparent">limited release</span></h2>
+            <p class="hero-desc">Curated candle & diffuser sets with seasonal aroma profiles — perfect for gifting and retail displays.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#" onclick="navTo('products')">Explore Monsoon</a>
+              <a class="btn btn-outline" href="#" onclick="navTo('about')">Our Process</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- slider nav -->
+        <div class="slider-nav" id="sliderNav"></div>
+      </div>
+
+      <!-- Banner C: Dual Side-by-Side banners -->
+      <div class="wrap" style="margin-top:22px">
+        <div class="dual-banners">
+          <a class="dual-card" href="#" onclick="navTo('products')" aria-label="Wet Amenities">
+            <img src="Artboard1 (1).jpeg" alt="Hospitality">
+            <div class="overlay">
+              <h3>Wet Amenities</h3>
+              <p>Hotel-grade amenities, bespoke branding & premium packaging</p>
+            </div>
+          </a>
+
+          <a class="dual-card" href="#" onclick="navTo('products')" aria-label="Dry Amenities">
+            <img src="Artboard33.jpeg" alt="Personal Care">
+            <div class="overlay">
+              <h3>Dry Amenities</h3>
+              <p>Designer scents & sustainable ingredients for retail and gifting</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOUSE OF BRANDS -->
+    <section class="section wrap" data-reveal>
+      <h3 class="section-title">Our House of Brands</h3>
+      <p class="section-sub">Distinct lines crafted for hotel operations, boutiques and curated gifting.</p>
+
+      <div class="brands-wrap">
+        <button class="carousel-control prev" onclick="brandsPrev()">‹</button>
+        <div class="carousel-viewport" style="flex:1;overflow:hidden;border-radius:12px">
+          <div class="brands-track" id="brandsTrack">
+            <div class="brand-slide"><img src="https://m.media-amazon.com/images/I/61XF1DWCcJL._SL1200_.jpg" alt=""><h4>AURO 360</h4></div>
+            <div class="brand-slide"><img src="https://m.media-amazon.com/images/I/61pXtuNyxSL._SL1200_.jpg" alt=""><h4>EARTH NATURAL</h4></div>
+            <div class="brand-slide"><img src="https://m.media-amazon.com/images/I/51wib8RveWL._SL1024_.jpg" alt=""><h4>MYSTIQUE BOTANIX</h4></div>
+            <div class="brand-slide"><img src="https://m.media-amazon.com/images/I/61jIVqLQNhL._SL1300_.jpg" alt=""><h4>CLAYHERBS</h4></div>
+            <div class="brand-slide"><img src="https://m.media-amazon.com/images/I/91cxCWDxL3L._SL1500_.jpg" alt=""><h4>THE REGAL VEDA</h4></div>
+            <div class="brand-slide"><img src="https://m.media-amazon.com/images/I/81bpqoan3FL._SL1500_.jpg" alt=""><h4>VINSAN</h4></div>
+            <div class="brand-slide"><img src="https://m.media-amazon.com/images/I/71tyOeXCDtL._SL1500_.jpg" alt=""><h4>ROOTS BOTANIX</h4></div>
+          </div>
+        </div>
+        <button class="carousel-control next" onclick="brandsNext()">›</button>
+      </div>
+    </section>
+
+    <!-- FEATURED COLLECTIONS / PRODUCTS -->
+    <section class="section wrap" data-reveal>
+      <h3 class="section-title">Featured Collections</h3>
+      <p class="section-sub">Curated sets and best-sellers across candles, diffusers and amenities.</p>
+
+      <div class="controls">
+        <div class="filter-buttons" role="tablist">
+          <button class="active" data-filter="all" onclick="filterProducts('all',true)">All</button>
+          <button data-filter="candles" onclick="filterProducts('candles')">Candles</button>
+          <button data-filter="diffusers" onclick="filterProducts('diffusers')">Diffusers</button>
+          <button data-filter="amenities" onclick="filterProducts('amenities')">Amenities</button>
+        </div>
+        <input class="search-input" id="homeSearch" placeholder="Search products..." oninput="filterProducts(currentFilter)">
+      </div>
+
+      <div class="product-grid" id="homeGrid"></div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section wrap" data-reveal>
+      <h3 class="section-title">Why hotels & boutiques choose us</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:12px">
+        <div style="background:#fff;padding:18px;border-radius:12px;box-shadow:var(--card-shadow)"><strong>Hotel-grade formulations</strong><p style="color:var(--muted);margin-top:8px">Safety-tested and stable for hospitality environments.</p></div>
+        <div style="background:#fff;padding:18px;border-radius:12px;box-shadow:var(--card-shadow)"><strong>Fast sampling</strong><p style="color:var(--muted);margin-top:8px">Rapid prototyping & physical samples for approvals.</p></div>
+        <div style="background:#fff;padding:18px;border-radius:12px;box-shadow:var(--card-shadow)"><strong>Sustainable packaging</strong><p style="color:var(--muted);margin-top:8px">Recyclable & compostable options with premium finishes.</p></div>
+      </div>
+    </section>
+
+    <!-- INGREDIENTS PARALLAX -->
+    <section class="parallax" data-reveal>
+      <div class="wrap inner">
+        <h3 class="section-title">Our Ingredients Philosophy</h3>
+        <p class="section-sub">We use responsibly-sourced botanicals, phthalate-free bases and skin-safe materials to craft clean, long-lasting fragrances.</p>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section wrap" data-reveal>
+      <h3 class="section-title">Testimonials</h3>
+      <p class="section-sub">What hospitality partners & guests say</p>
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="carousel-control prev" onclick="testPrev()">‹</button>
+        <div style="overflow:hidden;flex:1">
+          <div class="test-track" id="testTrack">
+            <div class="test-slide"><p style="color:var(--muted)">“The scent selection and packaging elevated guest experience — sales improved within weeks.”</p><div class="author"><img src="https://images.unsplash.com/photo-1545996124-1b57a7db6d32?auto=format&fit=crop&w=80&q=80"><div><strong>Riya, Hotel Manager</strong><div style="color:var(--muted)">Mumbai</div></div></div></div>
+            <div class="test-slide"><p style="color:var(--muted)">“Excellent turnaround and sample quality. They matched our brand aesthetic exactly.”</p><div class="author"><img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=80&q=80"><div><strong>Samir, Retail Buyer</strong><div style="color:var(--muted)">Delhi</div></div></div></div>
+            <div class="test-slide"><p style="color:var(--muted)">“Sustainable packaging and premium scent — our guests loved the new room spray.”</p><div class="author"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=80"><div><strong>Neha, Boutique Owner</strong><div style="color:var(--muted)">Bengaluru</div></div></div></div>
+          </div>
+        </div>
+        <button class="carousel-control next" onclick="testNext()">›</button>
+      </div>
+    </section>
+
+    <!-- SUSTAINABILITY / AWARDS -->
+    <section class="section wrap" data-reveal>
+      <h3 class="section-title">Sustainability & Recognitions</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px">
+        <div style="background:#fff;padding:18px;border-radius:12px;box-shadow:var(--card-shadow);text-align:center"><h4 style="color:var(--accent)">80%</h4><div style="color:var(--muted)">Recyclable packaging</div></div>
+        <div style="background:#fff;padding:18px;border-radius:12px;box-shadow:var(--card-shadow);text-align:center"><h4 style="color:var(--accent)">ISO 9001</h4><div style="color:var(--muted)">Quality certified</div></div>
+        <div style="background:#fff;padding:18px;border-radius:12px;box-shadow:var(--card-shadow);text-align:center"><h4 style="color:var(--accent)">200+</h4><div style="color:var(--muted)">Hotel partners</div></div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS (detailed page section) -->
+    <section id="products" class="section wrap page-hidden" data-reveal>
+      <h3 class="section-title">Products</h3>
+      <p class="section-sub">Full catalog — quick view available on each product</p>
+
+      <div class="controls" style="margin-bottom:18px">
+        <div class="filter-buttons" role="tablist">
+          <button class="active" data-filter="all" onclick="filterProducts('all')">All</button>
+          <button data-filter="candles" onclick="filterProducts('candles')">Candles</button>
+          <button data-filter="diffusers" onclick="filterProducts('diffusers')">Diffusers</button>
+          <button data-filter="amenities" onclick="filterProducts('amenities')">Amenities</button>
+        </div>
+        <input class="search-input" id="prodSearch" placeholder="Search products..." oninput="filterProducts(currentFilter)">
+      </div>
+
+      <div class="product-grid" id="productGridFull"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section wrap page-hidden" data-reveal>
+      <h3 class="section-title">About Us</h3>
+      <p class="section-sub">Founded at the intersection of elegance and care, Votive Motive was born from a simple belief: that every guest stay is an opportunity to create a memory. From boutique hotels nestled in serene landscapes to grand resorts pulsing with energy, we saw a need—for more than just amenities. Hotels deserve partners who understand that comfort, sustainability, and identity matter every single detail.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center">
+        <div>
+          <h4>Our Story</h4>
+          <p style="color:var(--muted)">Votive Motive blends perfumery with sustainable materials to produce hospitality-grade products. We partner with hotels and retailers to deliver memorable guest experiences. Founded at the intersection of elegance and care, Votive Motive was born from a simple belief: that every guest stay is an opportunity to create a memory. From boutique hotels nestled in serene landscapes to grand resorts pulsing with energy, we saw a need—for more than just amenities. Hotels deserve partners who understand that comfort, sustainability, and identity matter every single detail.Our Mission
+To be the most trusted partner for hospitality brands—providing bespoke, premium amenities that enhance every stay, inspire loyalty, and reflect your values of elegance, comfort, and sustainability.</p>
+          <ul style="color:var(--muted);margin-top:12px">
+            <li>ISO-compliant formulations</li>
+            <li>Custom-label & packaging solutions</li>
+            <li>Fast prototyping & sample delivery</li>
+          </ul>
+        </div>
+        <div><img src="https://images.unsplash.com/photo-1532634896-26909d0d0f7d?auto=format&fit=crop&w=900&q=80" style="width:100%;border-radius:12px;box-shadow:var(--card-shadow)"></div>
+      </div>
+    </section>
+
+    <!-- B2B -->
+    <section id="b2b" class="section wrap page-hidden" data-reveal>
+      <h3 class="section-title">B2B & Bulk Orders</h3>
+      <p class="section-sub">White-label, gifting & hospitality programs</p>
+
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:18px">
+        <div>
+          <div class="tier-grid">
+            <div class="tier"><h4>Starter</h4><div class="price">MOQ 500</div><p style="color:var(--muted)">Boutique runs with custom labels</p><button class="btn btn-primary" onclick="scrollToB2B()">Request Sample</button></div>
+            <div class="tier"><h4>Business</h4><div class="price">MOQ 2,000</div><p style="color:var(--muted)">Optimized pricing & packaging</p><button class="btn btn-primary" onclick="scrollToB2B()">Get Quote</button></div>
+            <div class="tier"><h4>Enterprise</h4><div class="price">MOQ 10,000+</div><p style="color:var(--muted)">Tailored manufacturing & private labeling</p><button class="btn btn-primary" onclick="scrollToB2B()">Contact Sales</button></div>
+          </div>
+        </div>
+
+     <aside>
+  <div style="background:#fff;padding:18px;border-radius:12px;box-shadow:var(--card-shadow)">
+    <h4>Download Brochure</h4>
+    <p style="color:var(--muted)">Pricing tiers, finishes & lead times</p>
+
+    <!-- REAL PDF DOWNLOAD BUTTON -->
+    <a href="VMT Toiletries Catalogue.pdf" 
+       download 
+       class="btn btn-primary" 
+       style="display:inline-block; margin-top:10px;">
+       Download PDF
+    </a>
+  </div>
+
+      <!-- B2B FORM -->
+      <div id="b2bForm" class="b2b-form" style="margin-top:18px">
+        <h4>Request a Sample or Quote</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+          <input id="bName" placeholder="Company / Hotel name">
+          <input id="bContact" placeholder="Contact person">
+          <input id="bEmail" placeholder="Email">
+          <input id="bPhone" placeholder="Phone">
+        </div>
+        <textarea id="bDetails" rows="4" placeholder="Project details, volumes, timeline..."></textarea>
+        <div style="margin-top:8px"><button class="btn btn-primary" onclick="submitB2B()">Submit Request</button></div>
+        <p id="b2bMsg" style="color:var(--muted);margin-top:8px"></p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section wrap page-hidden" data-reveal>
+      <h3 class="section-title">Contact</h3>
+      <p class="section-sub">Questions, samples or partnerships — reach out</p>
+      <div class="contact-grid" style="margin-top:12px">
+        <div>
+          <h4>Office — Mumbai</h4>
+          <p style="color:var(--muted)">Plot no 6, Block EF, Shivaji Enclave, Rajouri Garden, New Delhi, Delhi, 110027</p>
+          <p style="color:var(--muted)">vmtgroup2019@gmail.com • +91 99902 49999</p>
+        </div>
+        <div class="map">Map placeholder — embed Google Maps in production</div>
+      </div>
+
+      <div style="margin-top:12px;background:#fff;padding:12px;border-radius:12px;box-shadow:var(--card-shadow)">
+        <h4>Send us a message</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+          <input id="cName" placeholder="Your name">
+          <input id="cEmail" placeholder="Email">
+        </div>
+        <textarea id="cMsg" rows="4" placeholder="Message..."></textarea>
+        <div style="margin-top:8px"><button class="btn btn-primary" onclick="submitContact()">Send Message</button></div>
+        <p id="contactMsg" style="color:var(--muted);margin-top:8px"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING ACTIONS -->
+  <button class="fab" onclick="flash('Open WhatsApp (demo)')">💬 WhatsApp</button>
+  <button class="fab enquiry" onclick="scrollToB2B()">✉️ Enquiry</button>
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+
+  <!-- MODAL (quick view) -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid" style="align-items:center;">
+      <div>
+        <div style="font-weight:800">Votive Motive</div>
+        <div style="color:var(--muted)">© <span id="year"></span> Votive Motive — All rights reserved</div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <a href="#" onclick="navTo('home')">Home</a>
+        <a href="#" onclick="navTo('products')">Products</a>
+        <a href="#" onclick="navTo('b2b')">B2B</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =============== SCRIPTS =============== -->
+  <script>
+    /* ---------- Preloader + Year ---------- */
+    window.addEventListener('load', ()=>{ setTimeout(()=>document.getElementById('preloader').classList.add('hidden'), 600); document.getElementById('year').textContent = new Date().getFullYear(); });
+
+    /* ---------- Mobile toggle ---------- */
+    function toggleMobile(){ const m = document.getElementById('mobileMenu'); m.style.display = m.style.display === 'none' || !m.style.display ? 'block' : 'none'; }
+
+    /* ---------- Page navigation (fixed) ----------
+       - Sections that are real "pages" should have the class `page-hidden`
+       - Home shows all sections EXCEPT .page-hidden
+       - Other pages show only that single section
+    */
+    const allSections = Array.from(document.querySelectorAll('main > section'));
+    function navTo(id){
+      if(id === 'home'){
+        // show everything except "page" sections
+        allSections.forEach(s => {
+          if(s.classList.contains('page-hidden')) s.style.display = 'none';
+          else s.style.display = '';
+        });
+      } else {
+        // hide all, then show only the requested section
+        allSections.forEach(s => s.style.display = 'none');
+        const target = document.getElementById(id);
+        if(target) target.style.display = '';
+      }
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    // initial view on DOM ready: show home (all non-page-hidden sections)
+    document.addEventListener('DOMContentLoaded', ()=> {
+      navTo('home');
+      // initialize other features that depend on DOM
+      initReveal();
+      filterProducts('all', true);
+    });
+
+    /* ---------- Progress bar ---------- */
+    window.addEventListener('scroll', ()=> {
+      const p = document.documentElement;
+      const percent = (p.scrollTop / (p.scrollHeight - p.clientHeight)) * 100;
+      document.getElementById('progress').style.width = percent + '%';
+      // back top
+      const bt = document.getElementById('backTop');
+      bt.style.display = window.scrollY > 600 ? 'block' : 'none';
+    });
+
+    /* ---------- Hero slider (A) ---------- */
+    (function initHero(){
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const nav = document.getElementById('sliderNav');
+      if(!slides.length || !nav) return;
+      let idx = 0, interval;
+      slides.forEach((s,i)=>{ const d = document.createElement('div'); d.className='slider-dot'+(i===0?' active':''); d.onclick = ()=> go(i); nav.appendChild(d); });
+      function go(i){
+        slides[idx].classList.remove('active');
+        if(nav.children[idx]) nav.children[idx].classList.remove('active');
+        idx = i;
+        slides[idx].classList.add('active');
+        if(nav.children[idx]) nav.children[idx].classList.add('active');
+        reset();
+      }
+      function reset(){ clearInterval(interval); interval = setInterval(()=> go((idx+1)%slides.length), 4500); }
+      reset();
+      // pause on hover
+      const hero = document.getElementById('heroSlider');
+      if(hero){
+        hero.addEventListener('mouseenter', ()=> clearInterval(interval));
+        hero.addEventListener('mouseleave', reset);
+      }
+    })();
+
+    /* ---------- Brands carousel (auto-slide) ---------- */
+    (function initBrands(){
+      const track = document.getElementById('brandsTrack'); if(!track) return;
+      let pos = 0, raf;
+      function step(){ pos -= 0.6; const half = track.scrollWidth / 2; if(Math.abs(pos) >= half) pos = 0; track.style.transform = 'translateX('+pos+'px)'; raf = requestAnimationFrame(step); }
+      raf = requestAnimationFrame(step);
+      // pause controls
+      const parent = track.parentElement;
+      if(parent){
+        parent.addEventListener('mouseenter', ()=> cancelAnimationFrame(raf));
+        parent.addEventListener('mouseleave', ()=> raf = requestAnimationFrame(step));
+      }
+      window.brandsPrev = ()=> { pos += 240; track.style.transform = 'translateX('+pos+'px)'; }
+      window.brandsNext = ()=> { pos -= 240; track.style.transform = 'translateX('+pos+'px)'; }
+    })();
+
+    /* ---------- Products rendering, filter & quick view ---------- */
+    const PRODUCTS = [
+      {id:'vm001',name:'15gm Soap',price:'₹2.65',category:'Soap',img:'https://m.media-amazon.com/images/I/61Qd3PKUMML._SL1200_.jpg',desc:'Natural soaps are typically made with biodegradable ingredients and packaging materials, reducing the environmental impact compared to commercial soaps.'},
+      {id:'vm002',name:'22ml Tube',price:'₹999',category:'22ML Tube',img:'https://m.media-amazon.com/images/I/61E7z-S-vgL._SL1200_.jpg',desc:'Natural soaps are typically made with biodegradable ingredients and packaging materials, reducing the environmental impact compared to commercial soaps.'},
+      {id:'vm003',name:'Plastic Comb',price:'₹499',category:'Hair Comb',img:'https://m.media-amazon.com/images/I/41QmKfObhHL.jpg',desc:'Natural soaps are typically made with biodegradable ingredients and packaging materials, reducing the environmental impact compared to commercial soaps.'},
+      {id:'vm004',name:'Eco-Friendly Kit',price:'₹1199',category:'amenities',img:'https://m.media-amazon.com/images/I/61uocDTnw-L._SL1200_.jpg',desc:'Natural soaps are typically made with biodegradable ingredients and packaging materials, reducing the environmental impact compared to commercial soaps.'},
+      {id:'vm005',name:'Signature Diffuser — Vetiver',price:'₹1299',category:'diffusers',img:'https://images.unsplash.com/photo-1582719478250-2aa1b1b9d9d2?auto=format&fit=crop&w=1000&q=80',desc:'Long-lasting diffuser in glass.'},
+      {id:'vm006',name:'Mini Candle Set — Citrus',price:'₹599',category:'Eco Rock Kit',img:'https://m.media-amazon.com/images/I/61uocDTnw-L._SL1200_.jpg',desc:'🌿 Eco-Conscious Design – All items are plastic-free or made using biodegradable, recyclable, or reusable materials, oothbrush & Toothpaste – toothbrush paired with a hygienic paper sachet toothpaste for a zero-waste dental solution, 🧼 Shaving Kit – Includes an eco-friendly razor and paper sachet shaving gel, ensuring a clean shave with minimal environmental impact, Wooden Comb – Durable, smooth-finish wooden comb that’s gentle on hair and kind to nature, 🛁 Shower Cap – Made using recyclable materials and packed plastic-free to keep your green commitment intact.'}
+    ];
+    let currentFilter = 'all';
+    function renderGrid(targetId, items){
+      const grid = document.getElementById(targetId); if(!grid) return;
+      grid.innerHTML = '';
+      items.forEach(p=>{
+        const el = document.createElement('article'); el.className = 'product-card';
+        el.innerHTML = `<div style="position:relative"><img src="${p.img}" alt="${p.name}"><div style="position:absolute;right:10px;top:10px;background:rgba(255,255,255,0.92);padding:8px;border-radius:8px;cursor:pointer" onclick="openQuick('${p.id}')">Quick view</div></div>
+                        <div class="product-info"><h4>${p.name}</h4><div class="price">${p.price}</div><p style="color:var(--muted);margin-top:8px">${p.desc}</p><div style="margin-top:10px"><button class="btn btn-primary" onclick="flash('Added to cart (demo)')">Add to cart</button></div></div>`;
+        grid.appendChild(el);
+      });
+    }
+    function filterProducts(filter='all', updateButtons=false){
+      currentFilter = filter;
+      if(updateButtons){
+        document.querySelectorAll('.filter-buttons button').forEach(b=>b.classList.toggle('active', b.dataset.filter===filter));
+      }
+      const q = (document.getElementById('homeSearch')?.value || document.getElementById('prodSearch')?.value || '').toLowerCase();
+      let items = PRODUCTS.slice();
+      if(filter !== 'all') items = items.filter(i=>i.category===filter);
+      if(q) items = items.filter(i=>i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+      renderGrid('homeGrid', items.slice(0,4));
+      renderGrid('productGridFull', items);
+    }
+    window.openQuick = function(id){
+      const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+      document.getElementById('modalBody').innerHTML = `<div style="display:flex;gap:16px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><img src="${p.img}" style="width:100%;border-radius:8px"></div><div style="flex:1;min-width:220px"><h3>${p.name}</h3><div style="color:var(--muted);margin-top:8px">${p.desc}</div><div style="margin-top:12px;font-weight:800;color:var(--accent)">${p.price}</div><div style="margin-top:12px"><button class="btn btn-primary" onclick="flash('Added to cart (demo)')">Add to cart</button><button class="btn btn-outline" style="margin-left:8px" onclick="flash('Sample requested (demo)')">Request sample</button></div></div></div>`;
+      document.getElementById('modal').classList.add('show');
+      document.getElementById('modal').setAttribute('aria-hidden','false');
+    };
+    function closeModal(){ document.getElementById('modal').classList.remove('show'); document.getElementById('modal').setAttribute('aria-hidden','true'); }
+
+    /* ---------- Testimonials track ---------- */
+    (function testInit(){ const t = document.getElementById('testTrack'); if(!t) return; let pos=0; setInterval(()=>{ pos -= 320; const half = t.scrollWidth/2; if(Math.abs(pos)>=half) pos=0; t.style.transform='translateX('+pos+'px)'; },2800); window.testNext = ()=>{ pos -= 320; t.style.transform='translateX('+pos+'px)'; }; window.testPrev = ()=>{ pos += 320; t.style.transform='translateX('+pos+'px)'; }; })();
+
+    /* ---------- Scroll reveal ---------- */
+    function initReveal(){ const items = document.querySelectorAll('[data-reveal]'); if(!('IntersectionObserver' in window)) { items.forEach(i=>i.classList.add('revealed')); return; } const obs = new IntersectionObserver(entries=>{ entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('revealed'); obs.unobserve(en.target); } }); }, {threshold:0.12}); items.forEach(i=>obs.observe(i)); }
+
+    /* ---------- Parallax tilt (hero image) ---------- */
+    (function parallaxInit(){ /* no-op for now */ })();
+
+    /* ---------- B2B form handlers ---------- */
+    function submitB2B(){ const name=document.getElementById('bName').value, email=document.getElementById('bEmail').value; if(!name||!email){ document.getElementById('b2bMsg').textContent='Please add company & email.'; return; } document.getElementById('b2bMsg').textContent='Thanks — we received your request (demo).'; flash('B2B request submitted (demo)'); }
+
+    /* ---------- Contact submit ---------- */
+    function submitContact(){ const n=document.getElementById('cName').value, e=document.getElementById('cEmail').value; if(!n||!e){ document.getElementById('contactMsg').textContent='Please add name & email.'; return; } document.getElementById('contactMsg').textContent='Thanks — we will reply within 48 hours (demo).'; flash('Message sent (demo)'); }
+
+    /* ---------- Flash message ---------- */
+    function flash(text=''){ let el=document.getElementById('flash'); if(!el){ el=document.createElement('div'); el.id='flash'; el.style.position='fixed'; el.style.right='18px'; el.style.bottom='18px'; el.style.background='linear-gradient(90deg,var(--accent),var(--accent2))'; el.style.color='#fff'; el.style.padding='10px 14px'; el.style.borderRadius='10px'; el.style.zIndex='9999'; document.body.appendChild(el);} el.textContent=text; el.style.opacity='1'; setTimeout(()=>el.style.opacity='0',2000); }
+
+    /* ---------- scroll to b2b form ---------- */
+    function scrollToB2B(){ const el = document.getElementById('b2bForm'); if(el){ el.scrollIntoView({behavior:'smooth'}); flash('Scrolled to B2B form (demo)'); } }
+
+    /* ---------- Brands prev/next placeholders (exposed earlier) ---------- */
+    window.brandsPrev = window.brandsPrev || function(){};
+    window.brandsNext = window.brandsNext || function(){};
+
+    /* ---------- Close modal on ESC or click outside ---------- */
+    document.addEventListener('click', (e)=>{ const modal = document.getElementById('modal'); if(!modal) return; if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+  </script>
+</body>
+</html>
